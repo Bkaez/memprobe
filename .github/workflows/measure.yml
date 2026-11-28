@@ -16,7 +16,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build:  
+    defaults:
+      run:
+        working-directory: ./memprobe-template
+
     name: build on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
