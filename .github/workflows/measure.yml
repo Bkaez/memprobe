@@ -8,7 +8,7 @@
 #  it and read the first red line. Fix that one thing. Everything else in the
 #  log is usually a consequence of it.
 # =============================================================================
-name: ci
+name: Measure
 
 on:
   push:
