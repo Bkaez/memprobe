@@ -114,7 +114,67 @@ void *build_chain(void *buf, size_t n_nodes, size_t stride) {
  *     scheduling only ever ADD time, so the minimum is the closest you
  *     get to the true cost. An average measures the noise too.
  * -------------------------------------------------------------------- */
+
 double chase_ns_per_access(void *start, size_t n_accesses) {
-    (void)start; (void)n_accesses;
-    return 0.0;   /* <-- replace */
+
+    // Check that we there's a valid starting pointer and accesses to perform.
+    if (start == NULL || n_accesses == 0) {
+        return 0.0;
+    }
+
+    // Create a pointer that starts at the beginning of the chain.
+    void *p = start;
+
+    // Set the number of warm-up accesses.
+    size_t warmup = n_accesses;
+
+    // Follow the pointer chain once before measuring.
+    while (warmup--) {
+        p = *(void **)p;
+    }
+
+    // Tell the compiler that the warm-up pointer is being used.
+    __asm__ volatile("" : : "r"(p) : "memory");
+
+    // Store the smallest measurement found so far.
+    double best = 0.0;
+
+    // Repeat the timing process five times.
+    for (int repeat = 0; repeat < 5; repeat++) {
+
+        // Reset the pointer to the beginning of the chain.
+        p = start;
+
+        // Record the starting time.
+        double begin = now_seconds();
+
+        // Set the number of pointer accesses to perform.
+        size_t n = n_accesses;
+
+        // Follow the pointer chain for the required number of accesses.
+        while (n--) {
+            p = *(void **)p;
+        }
+
+        // Prevent the compiler from removing the pointer-chasing loop.
+        __asm__ volatile("" : : "r"(p) : "memory");
+
+        // Record the finishing time.
+        double end = now_seconds();
+
+        // Calculate the total time in nanoseconds.
+        double elapsed_ns = (end - begin) * 1000000000.0;
+
+        // Calculate the average time for one memory access.
+        double ns_per_access = elapsed_ns / n_accesses;
+
+        // Keep the smallest measurement instead of calculating an average.
+        if (repeat == 0 || ns_per_access < best) {
+            best = ns_per_access;
+        }
+    }
+
+    // Return the smallest measured time per memory access.
+    return best;
 }
+
