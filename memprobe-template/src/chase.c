@@ -27,10 +27,63 @@
  *
  *  RETURNS: a pointer to any node in the cycle (the starting point).
  * -------------------------------------------------------------------- */
+
 void *build_chain(void *buf, size_t n_nodes, size_t stride) {
-    (void)buf; (void)n_nodes; (void)stride;
-    return NULL;   /* <-- replace */
+    // Make sure the buffer has at least two nodes.
+    if (n_nodes < 2) {
+        return NULL;
+    }
+
+    // Create an array to store the node indexes.
+    size_t *order = malloc(n_nodes * sizeof(size_t));
+
+    // Check whether memory allocation was successful.
+    if (order == NULL) {
+        return NULL;
+    }
+
+    // Store the indexes in their original order.
+    for (size_t i = 0; i < n_nodes; i++) {
+        order[i] = i;
+    }
+
+    // Use Sattolo's algorithm to shuffle the indexes.
+    for (size_t i = n_nodes - 1; i > 0; i--) {
+        // Select a random index smaller than i.
+        size_t j = (size_t)rand() % i;
+
+        // Save the current index temporarily.
+        size_t temp = order[i];
+
+        // Move the randomly selected index into position i.
+        order[i] = order[j];
+
+        // Complete the swap.
+        order[j] = temp;
+    }
+
+    // Connect each node to the next node in the shuffled order.
+    for (size_t i = 0; i < n_nodes; i++) {
+        // Find the address of the current node.
+        void **current = (void **)((char *)buf + order[i] * stride);
+
+        // Find the address of the next node, wrapping around at the end.
+        void *next = (char *)buf + order[(i + 1) % n_nodes] * stride;
+
+        // Store the next node's address inside the current node.
+        *current = next;
+    }
+
+    // Save the address of the first node in the cycle.
+    void *start = (char *)buf + order[0] * stride;
+
+    // Free the temporary array because the links are now established.
+    free(order);
+
+    // Return the starting node of the completed cycle.
+    return start;
 }
+
 
 /* -----------------------------------------------------------------------
  *  TODO 2 -- chase_ns_per_access
