@@ -97,8 +97,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: measurement-${{ matrix.label }}
-          path: out/
-
+          path: memprobe-template/out/
   # ---------------------------------------------------------------------------
   # One job collects every architecture's results and makes ONE commit.
   # Committing from each matrix job in parallel would race and conflict.
