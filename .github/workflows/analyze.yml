@@ -30,10 +30,10 @@ jobs:
 
       - name: Install plotting libraries
         run: pip install --quiet matplotlib pandas tabulate
-
+        
       - name: Build figures and summary from data/
         working-directory: memprobe-template
-        run: python3 scripts/analyze.py data site
+        run: python3 scripts/analyze.py ../data ../site
 
       - name: Commit the results
         run: |
