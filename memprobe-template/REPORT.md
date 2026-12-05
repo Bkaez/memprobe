@@ -20,8 +20,7 @@ Prior to timing each point the program simply goes through the chain once to war
 
 The comparison below uses the middle value at each working-set size across the five runs. The shaded area is the minimum-to-maximum range of the readings above zero at that size. The 107 Apple zero readings are omitted from the plotted access time curve and the summary calculations because zero nanoseconds is not a realistic memory-access time. Those records remain in the repository and were treated as a problem with the measurements.
 
-![Comparison](site/plots/comparison.png)
-
+![Comparison](../site/plots/comparison.png)
 | Architecture | Cache line size | Largest jump | Fastest | Slowest |
 |---|---:|---:|---:|---:|
 | x86_64-linux | 64 B | 11.5 MiB | 1.27 ns | 131.32 ns |
