@@ -1,6 +1,6 @@
 # memprobe: Measuring Memory Hierarchies Across Three Processor Architectures
 
-**Blessed Kutyauripo** · CS 321 · Fall 2026 · [https://github.com/Bkaez/memprobe**?utm_source=chatgpt.com]
+**Blessed Kutyauripo** · CS 321 · Fall 2026 · [https://github.com/Bkaez/memprobe]
 
 
 ## 1. What I measured and how
