@@ -21,4 +21,8 @@ Nothing to install. Fork this repository (keep it public), then:
 `src/chase.c` — the pointer-chain builder and the timed loop.
 Everything else came with the template.
 
+## Generative AI
+
+Due to time constraints AI was used as an assistant to vibe code where I got stuck and needed immediate help. It was also used to refine parts of grammar within my report. 
+
 <!-- TODO: cite Sattolo's algorithm; disclose any AI use per the syllabus. -->
