@@ -1,9 +1,7 @@
 # memprobe: Measuring Memory Hierarchies Across Three Processor Architectures
 
-**Blessed Kutyauripo** · CS 321 · Fall 2026 · [repository link]
+**Blessed Kutyauripo** · CS 321 · Fall 2026 · [https://github.com/Bkaez/memprobe**?utm_source=chatgpt.com]
 
-> Delete these instructions as you write. Every number you state must come
-> from a file committed under `data/`. Aim for 1500–2500 words.
 
 ## 1. What I measured and how
 
