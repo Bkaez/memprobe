@@ -25,7 +25,7 @@ The comparison below uses the middle value at each working-set size across the f
 | arm64-linux | 64 B | 28.0 MiB | 1.22 ns | 137.79 ns |
 | arm64-apple | 128 B | 7.3 MiB | 1.15 ns | 154.55 ns |
 
-*The analysis script's “knee” is the working-set point immediately before the largest jump checked against the previous point between two neighboring median points. It is a largest change indicator, not necessarily the first cache boundary or the actual size of a cache.
+*The analysis script's "knee" is the working-set point immediately before the largest jump checked against the previous point between two neighboring median points. It is a largest change indicator, not necessarily the first cache boundary or the actual size of a cache.
 
 ### x86-64 Linux
 
